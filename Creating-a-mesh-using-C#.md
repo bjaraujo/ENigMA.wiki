@@ -1,6 +1,7 @@
 
-```
+Creating a mesh using C#:
 
+```
 var aNode1 = new CMshNodeDouble(0.0, 0.0, 0.0);
 var aNode2 = new CMshNodeDouble(1.0, 0.0, 0.0);
 var aNode3 = new CMshNodeDouble(1.0, 1.0, 0.0);
