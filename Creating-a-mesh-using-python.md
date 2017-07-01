@@ -1,6 +1,4 @@
 
-Creating a mesh in python:
-
 ```
 import ENigMA
  
