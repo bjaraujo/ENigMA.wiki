@@ -44,7 +44,6 @@ triangleMesher.remesh(edgeMesh, meshSize);
 triangleMesher.generate(edgeMesh, 9999, meshSize, 0.1, 1E-6)
 triangleMesher.flipEdges()
 triangleMesher.relaxNodes()
-triangleMesher.flipEdges()
 
 surfaceMesh = triangleMesher.mesh()
 
