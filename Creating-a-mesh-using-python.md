@@ -4,10 +4,10 @@ import ENigMA
  
 edgeMesh = ENigMA.CMshMeshDouble()
 
-node1 = ENigMA.CMshNodeDouble(10, 10, 0)
-node2 = ENigMA.CMshNodeDouble(400, 10, 0)
-node3 = ENigMA.CMshNodeDouble(400, 400, 0)
-node4 = ENigMA.CMshNodeDouble(10, 400, 0)
+node1 = ENigMA.CMshNodeDouble(0.0, 0.0, 0.0)
+node2 = ENigMA.CMshNodeDouble(1.0, 0.0, 0.00)
+node3 = ENigMA.CMshNodeDouble(1.0, 1.0, 0.0)
+node4 = ENigMA.CMshNodeDouble(0.0, 1.0, 0.0)
 
 edgeMesh.addNode(1, node1)
 edgeMesh.addNode(2, node2)
@@ -37,11 +37,11 @@ edgeMesh.addElement(4, element4)
 
 triangleMesher = ENigMA.CMshTriangleMesherDouble()
 
-meshSize = 20
+meshSize = 0.026
 
 edgeMesh.generateFaces(1E-3)
 triangleMesher.remesh(edgeMesh, meshSize);
-triangleMesher.generate(edgeMesh, 9999, meshSize, 0.1, 1E-3)
+triangleMesher.generate(edgeMesh, 9999, meshSize, 0.1, 1E-6)
 triangleMesher.flipEdges()
 triangleMesher.relaxNodes()
 triangleMesher.flipEdges()
@@ -50,12 +50,4 @@ surfaceMesh = triangleMesher.mesh()
 
 print surfaceMesh.nbNodes()
 print surfaceMesh.nbElements()
-
-pdeField = ENigMA.CPdeFieldDouble()
-
-pdeField.setMesh(surfaceMesh)
-
-posGmsh = ENigMA.CPosGmshDouble()
-
-posGmsh.save(pdeField, "mesh1.msh", "tris");
 ```
