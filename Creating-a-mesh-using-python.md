@@ -1,4 +1,4 @@
-Creating a 2D mesh using python:
+### Creating a two-dimensional triangular mesh using Python
 
 ```
 import ENigMA
