@@ -1,4 +1,4 @@
-## Creating a two-dimensional triangular mesh using C#
+### Creating a two-dimensional triangular mesh using C#
 
 ```
 var aNode1 = new CMshNodeDouble(0.0, 0.0, 0.0);
