@@ -2,6 +2,7 @@
 * [Home](https://github.com/bjaraujo/ENigMA/wiki)
 * C#
     * [Creating a mesh](https://github.com/bjaraujo/ENigMA/wiki/Creating-a-mesh-using-C%23)
+    * [Simulating Laplace equation](https://github.com/bjaraujo/ENigMA/wiki/Simulating-Laplace-equation-using-C%23)
 * Python 
     * [Creating a mesh](https://github.com/bjaraujo/ENigMA/wiki/Creating-a-mesh-using-python)
     * [Simulating Laplace equation](https://github.com/bjaraujo/ENigMA/wiki/Simulating-Laplace-equation-using-python)
