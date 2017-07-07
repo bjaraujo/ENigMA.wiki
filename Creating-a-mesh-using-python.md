@@ -1,6 +1,6 @@
 ### Creating a two-dimensional triangular mesh using Python
 
-![](images/mesh1_python.png)
+![](images/mesh1.png)
 
 ```
 import ENigMA
