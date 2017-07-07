@@ -1,12 +1,14 @@
 ### Creating a two-dimensional triangular mesh using Python
 
+![](images/mesh1_python.png)
+
 ```
 import ENigMA
  
 edgeMesh = ENigMA.CMshMeshDouble()
 
 node1 = ENigMA.CMshNodeDouble(0.0, 0.0, 0.0)
-node2 = ENigMA.CMshNodeDouble(1.0, 0.0, 0.00)
+node2 = ENigMA.CMshNodeDouble(1.0, 0.0, 0.0)
 node3 = ENigMA.CMshNodeDouble(1.0, 1.0, 0.0)
 node4 = ENigMA.CMshNodeDouble(0.0, 1.0, 0.0)
 
