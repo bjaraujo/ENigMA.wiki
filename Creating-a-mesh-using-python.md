@@ -1,5 +1,7 @@
 ### Creating a two-dimensional triangular mesh using Python
 
+![](images/mesh1_python.png)
+
 ```
 import ENigMA
  
@@ -52,4 +54,3 @@ print surfaceMesh.nbNodes()
 print surfaceMesh.nbElements()
 ```
 
-![](images/mesh1_python.png)
