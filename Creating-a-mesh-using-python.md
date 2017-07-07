@@ -52,3 +52,4 @@ print surfaceMesh.nbNodes()
 print surfaceMesh.nbElements()
 ```
 
+![](images/mesh1_python.png)
