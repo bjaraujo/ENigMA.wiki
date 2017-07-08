@@ -1,5 +1,5 @@
 
-Open binary/ascii STL file
+### Open STL file using python ###
 
 ```
 import ENigMA
