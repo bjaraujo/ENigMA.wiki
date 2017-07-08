@@ -1,5 +1,5 @@
 
-### Open STL file using python ###
+### Loading a STL file using python ###
 
 ```
 import ENigMA
