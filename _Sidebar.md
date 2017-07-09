@@ -6,6 +6,7 @@
 * Python 
     * [Loading STL file](https://github.com/bjaraujo/ENigMA/wiki/Open-STL-file-using-python)
     * [Creating a mesh](https://github.com/bjaraujo/ENigMA/wiki/Creating-a-mesh-using-python)
+    * [Advanced mesh generation](https://github.com/bjaraujo/ENigMA/wiki/Advanced-mesh-creation-using-OCC-and-python)
     * [Simulating Laplace equation](https://github.com/bjaraujo/ENigMA/wiki/Simulating-Laplace-equation-using-python)
 
 
