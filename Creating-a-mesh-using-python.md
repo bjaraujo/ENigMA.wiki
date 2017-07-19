@@ -1,4 +1,4 @@
-### Creating a two-dimensional triangular mesh using Python
+### Creating a two-dimensional triangular mesh using python
 
 ![](images/mesh1.png)
 
