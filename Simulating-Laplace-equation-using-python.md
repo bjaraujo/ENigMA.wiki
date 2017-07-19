@@ -53,11 +53,11 @@ for i in range(0, surfaceMesh.nbNodes()):
     
 pdeEquation = ENigMA.CPdeEquationDouble(ENigMA.laplacian(T))
 
-pdeEquation.setElimination(T);
+pdeEquation.setElimination(T)
 
-pdeEquation.solve(T);
+pdeEquation.solve(T)
 
 posGmsh = ENigMA.CPosGmshDouble()
 
-posGmsh.save(T, "pde1.msh", "tris");
+posGmsh.save(T, "pde1.msh", "tris")
 ```
