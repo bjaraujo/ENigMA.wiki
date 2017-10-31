@@ -4,7 +4,8 @@
 
 ```
 import ENigMA
- 
+from Tkinter import *
+    
 edgeMesh = ENigMA.CMshMeshDouble()
 
 node1 = ENigMA.CMshNodeDouble(0.0, 0.0, 0.0)
@@ -53,5 +54,28 @@ surfaceMesh = triangleMesher.mesh()
 
 print surfaceMesh.nbNodes()
 print surfaceMesh.nbElements()
+
+master = Tk()
+
+scale = 400
+
+w = Canvas(master, width=scale, height=scale)
+w.pack()
+
+for i in range(0, surfaceMesh.nbElements()):
+    elementId = surfaceMesh.elementId(i)
+    element = surfaceMesh.element(elementId)
+
+    nodeId0 = element.nodeId(0)
+    nodeId1 = element.nodeId(1)
+    nodeId2 = element.nodeId(2)
+
+    point0 = surfaceMesh.node(nodeId0)*scale
+    point1 = surfaceMesh.node(nodeId1)*scale
+    point2 = surfaceMesh.node(nodeId2)*scale
+    
+    w.create_polygon(point0.x(), point0.y(), point1.x(), point1.y(), point2.x(), point2.y(), fill="black", outline="red")
+    
+mainloop()
 ```
 
