@@ -1,4 +1,4 @@
-### Simulating two-dimensional lid-drive cavity flow using python and VTK
+### Simulating two-dimensional lid-driven cavity flow using python and VTK
 
 ```
 #!/usr/bin/env python
