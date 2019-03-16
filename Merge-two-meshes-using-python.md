@@ -3,24 +3,17 @@
 
 ```
 import ENigMA
- 
-mesh1 = ENigMA.CMshMeshDouble()
-mesh2 = ENigMA.CMshMeshDouble()
 
-pdeField = ENigMA.CPdeFieldDouble()
 posGmsh = ENigMA.CPosGmshDouble()
+ 
+pdeField1 = ENigMA.CPdeFieldDouble()
+pdeField2 = ENigMA.CPdeFieldDouble()
 
-posGmsh.load(pdeField, "mesh1.msh")
-mesh1 = pdeField.mesh()
+posGmsh.load(pdeField1, "mesh1.msh")
+posGmsh.load(pdeField2, "mesh2.msh")
 
-posGmsh.load(pdeField, "mesh2.msh")
-mesh2 = pdeField.mesh()
+pdeField1.mesh().addMesh(pdeField2.mesh())
+pdeField1.mesh().mergeNodes(1E-6)
 
-mesh1.addMesh(mesh2)
-
-mesh1.mergeNodes(1E-6)
-
-pdeField.setMesh(mesh1)
-
-posGmsh.save(pdeField, "mesh_merged.msh", "tris")
+posGmsh.save(pdeField1, "mesh_merged.msh", "tris")
 ```
