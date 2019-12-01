@@ -2,7 +2,7 @@
 ### Merge two meshes and saving merged mesh in Gmsh format ###
 
 ```
-import ENigMA
+from ENigMA import ENigMA
 
 posGmsh = ENigMA.CPosGmshDouble()
  
