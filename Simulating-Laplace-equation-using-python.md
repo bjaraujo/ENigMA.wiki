@@ -1,7 +1,7 @@
 ### Simulating two-dimensional Laplace equation using python and saving result in Gmsh format
 
 ```
-import ENigMA
+from ENigMA import ENigMA
  
 vertex1 = ENigMA.CGeoCoordinateDouble(0, 0, 0)
 vertex2 = ENigMA.CGeoCoordinateDouble(1, 0, 0)
