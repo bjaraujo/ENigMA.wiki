@@ -3,7 +3,7 @@
 ![](images/mesh1.png)
 
 ```
-import ENigMA
+from ENigMA import ENigMA
 from Tkinter import *
     
 edgeMesh = ENigMA.CMshMeshDouble()
