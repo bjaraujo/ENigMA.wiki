@@ -2,7 +2,7 @@
 ### Loading a STL file using python ###
 
 ```
-import ENigMA
+from ENigMA import ENigMA
  
 stl = ENigMA.CStlUtilsDouble()
 
