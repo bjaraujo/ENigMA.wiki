@@ -6,7 +6,7 @@
 import math
 
 import vtk
-import ENigMA
+from ENigMA import ENigMA
 
 # create a rendering window and renderer
 ren = vtk.vtkRenderer()
