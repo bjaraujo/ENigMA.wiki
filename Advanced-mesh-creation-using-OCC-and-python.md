@@ -29,7 +29,7 @@ from OCC.TopExp import TopExp_Explorer
 from OCC.TopoDS import TopoDS_Compound, topods_Face, topods_Wire, topods_Edge
 from OCC.TopAbs import TopAbs_FACE, TopAbs_WIRE, TopAbs_EDGE, TopAbs_REVERSED
 
-import ENigMA
+from ENigMA import ENigMA
 
 display, start_display, add_menu, add_function_to_menu = init_display()
 
