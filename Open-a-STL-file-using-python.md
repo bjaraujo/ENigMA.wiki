@@ -8,6 +8,6 @@ stl = ENigMA.CStlUtilsDouble()
 
 stl.load("part.stl")
 
-print "Number of facets: " + str(stl.stlFile().nbFacets())
+print("Number of facets: " + str(stl.stlFile().nbFacets()))
 ```
 
