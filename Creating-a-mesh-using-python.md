@@ -52,8 +52,8 @@ triangleMesher.relaxNodes()
 
 surfaceMesh = triangleMesher.mesh()
 
-print surfaceMesh.nbNodes()
-print surfaceMesh.nbElements()
+print(surfaceMesh.nbNodes())
+print(surfaceMesh.nbElements())
 
 master = Tk()
 
