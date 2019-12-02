@@ -229,7 +229,7 @@ def saveMeshFile(mesh, name, index):
 # Mesh an OCC surface         
 def meshSurface(surf_mesh, occ_face, index, h, tol):
         
-    print 'Meshing face', index + 1, '...'
+    print('Meshing face', index + 1, '...')
     
     rtree = ENigMA.CGeoRtreeDouble()
     
@@ -330,7 +330,7 @@ def meshShape(shape, h, tol):
     builder = BRep_Builder()
     builder.MakeCompound(comp)
     
-    print 'Surface meshing ...'
+    print('Surface meshing ...')
     
     surf_mesh = ENigMA.CMshMeshDouble()
     
@@ -370,12 +370,12 @@ def meshShape(shape, h, tol):
     
     #saveMeshFile(surf_mesh, "surf", 0)
 
-    print 'Number of nodes:', surf_mesh.nbNodes()
-    print 'Number of elements:', surf_mesh.nbElements()
+    print('Number of nodes:', surf_mesh.nbNodes())
+    print('Number of elements:', surf_mesh.nbElements())
     
-    print 'Done.'
+    print('Done.')
     
-    print 'Volume meshing ...'
+    print('Volume meshing ...')
     
     mesher = ENigMA.CMshTetrahedronMesherDouble()
         
@@ -383,10 +383,10 @@ def meshShape(shape, h, tol):
     
     vol_mesh = mesher.mesh()
     
-    print 'Number of nodes:', vol_mesh.nbNodes()
-    print 'Number of elements:', vol_mesh.nbElements()
+    print('Number of nodes:', vol_mesh.nbNodes())
+    print('Number of elements:', vol_mesh.nbElements())
     
-    print 'Done.'
+    print('Done.')
      
     return comp
     
