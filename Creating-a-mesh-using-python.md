@@ -46,7 +46,7 @@ meshSize = 0.026
 
 edgeMesh.generateFaces(1E-3)
 triangleMesher.remesh(edgeMesh, meshSize)
-triangleMesher.generate(edgeMesh, 9999, meshSize, 0.1, 1E-6)
+triangleMesher.generate(edgeMesh, 9999, meshSize, meshSize, meshSize, 1E-6)
 
 triangleMesher.flipEdges()
 triangleMesher.relaxNodes()
