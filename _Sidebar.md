@@ -11,7 +11,7 @@
     * [Merge two meshes](https://github.com/bjaraujo/ENigMA/wiki/Merge-two-meshes-using-python)
     * [Creating a mesh](https://github.com/bjaraujo/ENigMA/wiki/Creating-a-mesh-using-python)
     * [Advanced mesh generation](https://github.com/bjaraujo/ENigMA/wiki/Advanced-mesh-creation-using-OCC-and-python)
-    * [SPH heat conduction](https://github.com/bjaraujo/ENigMA/wiki/SPH-heat-conduction)
+    * [Smoothed particle hydrodynamics heat conduction](https://github.com/bjaraujo/ENigMA/wiki/SPH-heat-conduction)
     * [Simulating Laplace equation](https://github.com/bjaraujo/ENigMA/wiki/Simulating-Laplace-equation-using-python)
     * [Simulating lid-driven cavity flow](https://github.com/bjaraujo/ENigMA/wiki/Simulating-lid-driven-cavity-flow)
 
