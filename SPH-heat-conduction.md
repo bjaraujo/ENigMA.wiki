@@ -1,4 +1,4 @@
-### Simulating two-dimensional heat conduction using smooth particle hydrodynamics
+### Simulating two-dimensional heat conduction (SPH) using python
 
 ```
 import math
