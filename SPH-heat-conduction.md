@@ -1,3 +1,6 @@
+### Simulating two-dimensional heat conduction using smooth particle hydrodynamics
+
+```
 import math
 from ENigMA import ENigMA
 
@@ -88,3 +91,4 @@ ut = anaTemperature.steadyStateHeatConduction2D(0.5, 0.5)
 
 print('Temperature at point (0.5, 0.5) (theoretical) = ' + str(ut))
 print('Temperature at point (0.5, 0.5) (calculated)  = ' + str(u.value(index)))
+```
