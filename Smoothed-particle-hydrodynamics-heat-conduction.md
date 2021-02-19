@@ -1,5 +1,7 @@
 ### Simulating two-dimensional heat conduction (SPH) using python
 
+![](images/sph1.png)
+
 ```
 import math
 from ENigMA import ENigMA
