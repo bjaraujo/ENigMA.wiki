@@ -69,7 +69,7 @@ diff = 1.0
 mass = 1.0
 rho = 1.0
 
-sParticles.init(u, mass, rho, diff, h, dt)
+sParticles.init(u, mass, diff, h, dt)
 
 for i in range(nIter):
     print(i)
