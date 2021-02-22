@@ -43,7 +43,7 @@ anEdgeMesh.generateFaces(1E-3);
 var aMesher = new CMshTriangleMesherDouble();
 
 aMesher.remesh(anEdgeMesh, aMeshSize);
-aMesher.generate(anEdgeMesh, 99999, aMeshSize, 0.1, 1E-6);
+aMesher.generate(anEdgeMesh, 99999, aMeshSize, aMeshSize, aMeshSize, 1E-6);
 
 aMesher.flipEdges();
 aMesher.relaxNodes();
