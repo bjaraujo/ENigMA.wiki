@@ -4,10 +4,10 @@
 ```
 from ENigMA import ENigMA
 
-posGmsh = ENigMA.CPosGmshDouble()
+posGmsh = ENigMA.CPosGmsh()
  
-pdeField1 = ENigMA.CPdeFieldDouble()
-pdeField2 = ENigMA.CPdeFieldDouble()
+pdeField1 = ENigMA.CPdeField()
+pdeField2 = ENigMA.CPdeField()
 
 posGmsh.load(pdeField1, "mesh1.msh")
 posGmsh.load(pdeField2, "mesh2.msh")
