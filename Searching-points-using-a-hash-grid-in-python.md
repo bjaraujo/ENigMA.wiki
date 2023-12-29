@@ -1,10 +1,8 @@
-### Searching points using a hash grid in python ###
-
 ```
 import random
 from ENigMA import ENigMA
 
-hashGrid = ENigMA.CGeoHashGridDouble()
+hashGrid = ENigMA.CGeoHashGrid()
 
 for i in range(1000):
     x = random.random()
@@ -13,13 +11,13 @@ for i in range(1000):
     
     #print(x, y, z)
     
-    coord = ENigMA.CGeoCoordinateDouble(x, y, z)
+    coord = ENigMA.CGeoCoordinate(x, y, z)
     hashGrid.addGeometricObject(i, coord)
 
 hashGrid.build()
 
 ids = ENigMA.StdVectorInt()
-coord = ENigMA.CGeoCoordinateDouble(0.5, 0.5, 0.5)
+coord = ENigMA.CGeoCoordinate(0.5, 0.5, 0.5)
 hashGrid.find(ids, coord, 0.1)
 
 for id in ids:
