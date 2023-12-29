@@ -1,17 +1,15 @@
-### Simulating two-dimensional heat conduction (SPH) using python
-
 ![](images/sph1.png)
 
 ```
 import math
 from ENigMA import ENigMA
 
-vertex1 = ENigMA.CMshNodeDouble(-0.75, -0.75, 0.0)
-vertex2 = ENigMA.CMshNodeDouble(+0.75, -0.75, 0.0)
-vertex3 = ENigMA.CMshNodeDouble(+0.75, +0.75, 0.0)
-vertex4 = ENigMA.CMshNodeDouble(-0.75, +0.75, 0.0)
+vertex1 = ENigMA.CMshNode(-0.75, -0.75, 0.0)
+vertex2 = ENigMA.CMshNode(+0.75, -0.75, 0.0)
+vertex3 = ENigMA.CMshNode(+0.75, +0.75, 0.0)
+vertex4 = ENigMA.CMshNode(-0.75, +0.75, 0.0)
 
-quadrilateral = ENigMA.CGeoQuadrilateralDouble()
+quadrilateral = ENigMA.CGeoQuadrilateral()
 
 quadrilateral.addVertex(vertex1)
 quadrilateral.addVertex(vertex2)
@@ -21,11 +19,11 @@ quadrilateral.addVertex(vertex4)
 divisions = 40
 meshSize = 1.0 / divisions
 
-basicMesher = ENigMA.CMshBasicMesherDouble()
+basicMesher = ENigMA.CMshBasicMesher()
 basicMesher.generate(quadrilateral, divisions, divisions, True)
 surfaceMesh = basicMesher.mesh()
 
-pointMesh = ENigMA.CMshMeshDouble()
+pointMesh = ENigMA.CMshMesh()
 
 for i in range(0, surfaceMesh.nbNodes()):
     nodeId = surfaceMesh.nodeId(i)
@@ -36,13 +34,13 @@ for i in range(0, surfaceMesh.nbNodes()):
 for i in range(0, pointMesh.nbNodes()):
     nodeId = pointMesh.nodeId(i)
 
-    element = ENigMA.CMshElementDouble(ENigMA.ET_NODE)
+    element = ENigMA.CMshElement(ENigMA.ET_NODE)
     element.addNodeId(nodeId)
     
     pointMesh.addElement(pointMesh.nextElementId(), element)
 
 # Temperature field
-u = ENigMA.CPdeFieldDouble()
+u = ENigMA.CPdeField()
 
 u.setMesh(pointMesh)
 u.setSimulationType(ENigMA.ST_THERMAL)
@@ -73,13 +71,13 @@ for i in range(0, pointMesh.nbNodes()):
     if node.y() > +0.5:
         u.setFixedValue(pointMesh.nodeIndex(nodeId), 0.0)
 
-aKernel = ENigMA.CSphSpikyDouble(2)
-#aKernel = ENigMA.CSphGaussianDouble(2)
-#aKernel = ENigMA.CSphConvexDouble(2)
-#aKernel = ENigMA.CSphCubicSplineDouble(2)
-#aKernel = ENigMA.CSphQuinticDouble(2)
+aKernel = ENigMA.CSphSpiky(2)
+#aKernel = ENigMA.CSphGaussian(2)
+#aKernel = ENigMA.CSphConvex(2)
+#aKernel = ENigMA.CSphCubicSpline(2)
+#aKernel = ENigMA.CSphQuintic(2)
 
-sParticles = ENigMA.CSphParticlesDouble(aKernel)
+sParticles = ENigMA.CSphParticles(aKernel)
 
 dt = 0.001
 nIter = 200
@@ -96,7 +94,7 @@ for i in range(nIter):
     sParticles.solve(u)
     t = t + dt
 
-posGmsh = ENigMA.CPosGmshDouble()
+posGmsh = ENigMA.CPosGmsh()
 posGmsh.save(u, "sph_03.msh", "Thermal")
 
 for i in range(0, pointMesh.nbNodes()):
@@ -106,7 +104,7 @@ for i in range(0, pointMesh.nbNodes()):
     if (math.fabs(node.x() - 0.0) < 1E-6 and math.fabs(node.y() - 0.0) < 1E-6):
         index = pointMesh.nodeIndex(nodeId)
 
-anaTemperature = ENigMA.CAnaTemperatureDouble()
+anaTemperature = ENigMA.CAnaTemperature()
 
 alpha = 1.0
 ut = anaTemperature.transientHeatConduction2D(0.0, 0.0, t, alpha)
