@@ -1,5 +1,3 @@
-### Simulating two-dimensional lid-driven cavity flow using python and VTK
-
 ```
 #!/usr/bin/env python
 
@@ -22,16 +20,16 @@ iren.SetRenderWindow(renWin)
 # enable user interface interactor
 iren.Initialize()
 
-vertex1 = ENigMA.CGeoCoordinateDouble(+0.00, +0.00, -0.1)
-vertex2 = ENigMA.CGeoCoordinateDouble(+1.00, +0.00, -0.1)
-vertex3 = ENigMA.CGeoCoordinateDouble(+1.00, +1.00, -0.1)
-vertex4 = ENigMA.CGeoCoordinateDouble(+0.00, +1.00, -0.1)
-vertex5 = ENigMA.CGeoCoordinateDouble(+0.00, +0.00, +0.1)
-vertex6 = ENigMA.CGeoCoordinateDouble(+1.00, +0.00, +0.1)
-vertex7 = ENigMA.CGeoCoordinateDouble(+1.00, +1.00, +0.1)
-vertex8 = ENigMA.CGeoCoordinateDouble(+0.00, +1.00, +0.1)
+vertex1 = ENigMA.CGeoCoordinate(+0.00, +0.00, -0.1)
+vertex2 = ENigMA.CGeoCoordinate(+1.00, +0.00, -0.1)
+vertex3 = ENigMA.CGeoCoordinate(+1.00, +1.00, -0.1)
+vertex4 = ENigMA.CGeoCoordinate(+0.00, +1.00, -0.1)
+vertex5 = ENigMA.CGeoCoordinate(+0.00, +0.00, +0.1)
+vertex6 = ENigMA.CGeoCoordinate(+1.00, +0.00, +0.1)
+vertex7 = ENigMA.CGeoCoordinate(+1.00, +1.00, +0.1)
+vertex8 = ENigMA.CGeoCoordinate(+0.00, +1.00, +0.1)
 
-hexahedron = ENigMA.CGeoHexahedronDouble()
+hexahedron = ENigMA.CGeoHexahedron()
 
 hexahedron.addVertex(vertex1)
 hexahedron.addVertex(vertex2)
@@ -42,7 +40,7 @@ hexahedron.addVertex(vertex6)
 hexahedron.addVertex(vertex7)
 hexahedron.addVertex(vertex8)
 
-mesher = ENigMA.CMshBasicMesherDouble()
+mesher = ENigMA.CMshBasicMesher()
 
 mesher.generate(hexahedron, 40, 40, 1, False)
 
@@ -87,13 +85,13 @@ for i in range(0, mesh.nbElements()):
 mesh.calculateFaceCentroid()
 mesh.calculateElementCentroid()
 
-fvm_mesh = ENigMA.CFvmMeshDouble(mesh)
+fvm_mesh = ENigMA.CFvmMesh(mesh)
 
 U = 1.0    # lid velocity
 mu = 0.001 # dynamic viscosity
 rho = 1.0  # density
 
-pisoSolver = ENigMA.CFvmPisoSolverDouble(fvm_mesh)
+pisoSolver = ENigMA.CFvmPisoSolver(fvm_mesh)
 
 pisoSolver.setGravity(0.0, 0.0, 0.0)
 pisoSolver.setMaterialProperties(rho, mu)
