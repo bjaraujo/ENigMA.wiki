@@ -1,6 +1,3 @@
-
-### Merge two meshes and saving merged mesh in Gmsh format ###
-
 ```
 from ENigMA import ENigMA
 
