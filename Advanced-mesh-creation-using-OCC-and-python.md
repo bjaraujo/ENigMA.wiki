@@ -1,6 +1,3 @@
-
-### Advanced surface and volume mesh creation using OCC and python ###
-
 ```
 #!/usr/bin/env python
 
@@ -110,9 +107,9 @@ def computeScaleOnFace(face):
 # Add point to mesh
 def addPointToMesh(mesh, point, rtree, tol):
     
-    node = ENigMA.CMshNodeDouble(point.X(), point.Y(), point.Z())
+    node = ENigMA.CMshNode(point.X(), point.Y(), point.Z())
        
-    boundingBox = ENigMA.CGeoBoundingBoxDouble() 
+    boundingBox = ENigMA.CGeoBoundingBox() 
 
     boundingBox.addCoordinate(node)
     boundingBox.grow(tol)
@@ -190,7 +187,7 @@ def discretizeEdge(edge_mesh, occ_face, occ_edge, last_face_id, rtree, sx, sy, r
 
         if (prev_node_id != node_id):
 
-            element = ENigMA.CMshElementDouble(ENigMA.ET_BEAM)
+            element = ENigMA.CMshElement(ENigMA.ET_BEAM)
             
             element.addNodeId(prev_node_id)
             element.addNodeId(node_id)
@@ -210,7 +207,7 @@ def discretizeEdge(edge_mesh, occ_face, occ_edge, last_face_id, rtree, sx, sy, r
 
     last_node_id = addPointToMesh(edge_mesh, gp_Pnt(occ_point2.X(), occ_point2.Y(), 0.0), rtree, tol)
 
-    element = ENigMA.CMshElementDouble(ENigMA.ET_BEAM)
+    element = ENigMA.CMshElement(ENigMA.ET_BEAM)
 
     element.addNodeId(prev_node_id)
     element.addNodeId(last_node_id)
@@ -221,9 +218,9 @@ def discretizeEdge(edge_mesh, occ_face, occ_edge, last_face_id, rtree, sx, sy, r
 # Save mesh to file    
 def saveMeshFile(mesh, name, index):
     
-    pdeField = ENigMA.CPdeFieldDouble()
+    pdeField = ENigMA.CPdeField()
     pdeField.setMesh(mesh)
-    posGmsh = ENigMA.CPosGmshDouble()
+    posGmsh = ENigMA.CPosGmsh()
     posGmsh.save(pdeField, name + str(index) + ".msh", "tris");
     
 # Mesh an OCC surface         
@@ -231,9 +228,9 @@ def meshSurface(surf_mesh, occ_face, index, h, tol):
         
     print('Meshing face', index + 1, '...')
     
-    rtree = ENigMA.CGeoRtreeDouble()
+    rtree = ENigMA.CGeoRtree()
     
-    edge_mesh = ENigMA.CMshMeshDouble()
+    edge_mesh = ENigMA.CMshMesh()
                 
     sx, sy = computeScaleOnFace(occ_face)
 
@@ -260,7 +257,7 @@ def meshSurface(surf_mesh, occ_face, index, h, tol):
         
     #saveMeshFile(edge_mesh, "edge", index)
         
-    mesher = ENigMA.CMshTriangleMesherDouble()
+    mesher = ENigMA.CMshTriangleMesher()
         
     mesher.generate(edge_mesh, 99999, h, 0.1, tol)
     mesher.flipEdges()
@@ -332,7 +329,7 @@ def meshShape(shape, h, tol):
     
     print('Surface meshing ...')
     
-    surf_mesh = ENigMA.CMshMeshDouble()
+    surf_mesh = ENigMA.CMshMesh()
     
     index = 0
     
@@ -377,7 +374,7 @@ def meshShape(shape, h, tol):
     
     print('Volume meshing ...')
     
-    mesher = ENigMA.CMshTetrahedronMesherDouble()
+    mesher = ENigMA.CMshTetrahedronMesher()
         
     mesher.generate(surf_mesh, 99999, h, 0.1, tol)
     
