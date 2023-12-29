@@ -16,7 +16,7 @@ for i in range(1000):
 
 hashGrid.build()
 
-ids = ENigMA.StdVectorInt()
+ids = ENigMA.StdVectorI()
 coord = ENigMA.CGeoCoordinate(0.5, 0.5, 0.5)
 hashGrid.find(ids, coord, 0.1)
 
