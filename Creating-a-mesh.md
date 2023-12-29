@@ -1,5 +1,3 @@
-### Creating a mesh ###
-
 ```
 #include <iostream>
 #include <iomanip>
