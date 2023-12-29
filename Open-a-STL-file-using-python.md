@@ -1,10 +1,7 @@
-
-### Loading a STL file using python ###
-
 ```
 from ENigMA import ENigMA
  
-stl = ENigMA.CStlUtilsDouble()
+stl = ENigMA.CStlUtils()
 
 stl.load("part.stl")
 
