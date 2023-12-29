@@ -1,5 +1,3 @@
-### Creating a two-dimensional triangular mesh using C#
-
 ![](images/mesh1.png)
 
 ```
