@@ -1,6 +1,6 @@
 ![](images/mesh1.png)
 
-```
+```python
 from ENigMA import ENigMA
 
 import tkinter
