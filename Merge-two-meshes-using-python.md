@@ -1,4 +1,4 @@
-```
+```python
 from ENigMA import ENigMA
 
 posGmsh = ENigMA.CPosGmsh()
