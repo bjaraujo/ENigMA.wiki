@@ -1,5 +1,3 @@
-![](images/mesh1.png)
-
 ```python
 from ENigMA import ENigMA
 
@@ -77,3 +75,4 @@ for i in range(0, surfaceMesh.nbElements()):
     
 tkinter.mainloop()
 ```
+![](images/mesh1.png)
