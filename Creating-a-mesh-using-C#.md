@@ -1,5 +1,3 @@
-![](images/mesh1.png)
-
 ```C#
 var aNode1 = new CMshNode(0.0, 0.0, 0.0);
 var aNode2 = new CMshNode(1.0, 0.0, 0.0);
@@ -47,3 +45,4 @@ aMesher.flipEdges();
 aMesher.relaxNodes();
 
 ```
+![](images/mesh1.png)
