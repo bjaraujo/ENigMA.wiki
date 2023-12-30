@@ -14,6 +14,8 @@
     * [Smoothed particle hydrodynamics heat conduction](https://github.com/bjaraujo/ENigMA/wiki/Smoothed-particle-hydrodynamics-heat-conduction)
     * [Simulating Laplace equation](https://github.com/bjaraujo/ENigMA/wiki/Simulating-Laplace-equation-using-python)
     * [Simulating lid-driven cavity flow](https://github.com/bjaraujo/ENigMA/wiki/Simulating-lid-driven-cavity-flow)
+    * [Two‐dimensional-heat-conduction](https://github.com/bjaraujo/ENigMA/wiki/Two‐dimensional-heat-conduction)
+     
 
 
 
