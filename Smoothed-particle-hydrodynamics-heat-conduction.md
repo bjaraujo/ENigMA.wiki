@@ -1,6 +1,4 @@
-![](images/sph1.png)
-
-```
+```python
 import math
 from ENigMA import ENigMA
 
@@ -117,3 +115,4 @@ for i in range(0, pointMesh.nbNodes()):
 print('Temperature at point (0.5, 0.5) (theoretical) = ' + str(ut))
 print('Temperature at point (0.5, 0.5) (calculated)  = ' + str(u.value(index)))
 ```
+![](images/sph1.png)
